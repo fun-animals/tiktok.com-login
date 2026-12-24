@@ -1,288 +1,89 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contacto | PulseStream</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Contacto</title>
   <style>
-    :root {
-      --bg-page: #121212;
-      --bg-card: #1e1e1e;
-      --bg-input: #2a2a2a;
-      --border-color: #383838;
-      --text-main: #ffffff;
-      --text-muted: #a0a0a0;
-      --accent-red: #fe2c55;
-      --accent-cyan: #25f4ee;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
     body {
-      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
       display: flex;
-      flex-direction: column;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-    }
-
-    /* Barra superior */
-    header {
-      padding: 16px 28px;
-      border-bottom: 1px solid #262626;
-      display: flex;
+      justify-content: center;
       align-items: center;
-      justify-content: space-between;
+      height: 100vh;
+      margin: 0;
     }
-
-    .brand {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-shadow: -1.5px -1px 0 var(--accent-cyan), 1.5px 1px 0 var(--accent-red);
-      user-select: none;
-    }
-
-    .brand-icon {
-      width: 24px;
-      height: 24px;
-      fill: #fff;
-      filter: drop-shadow(-1.5px -1px 0 var(--accent-cyan)) drop-shadow(1.5px 1px 0 var(--accent-red));
-    }
-
-    /* Contenedor central */
-    main {
-      flex: 1;
-      display: grid;
-      place-items: center;
-      padding: 24px 16px;
-    }
-
-    .login-card {
+    .contenedor {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
       width: 100%;
       max-width: 400px;
-      background-color: var(--bg-card);
-      border: 1px solid #2c2c2c;
-      border-radius: 12px;
-      padding: 36px 32px 28px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
-
-    h1 {
-      font-size: 26px;
-      font-weight: 700;
+    h2 {
+      margin-top: 0;
       text-align: center;
-      margin-bottom: 6px;
+      color: #333;
     }
-
-    .subtitle {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
     label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #e0e0e0;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #555;
     }
-
-    input {
+    input, textarea {
       width: 100%;
-      padding: 12px 14px;
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      color: var(--text-main);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
     }
-
-    input:focus {
-      border-color: var(--accent-cyan);
+    textarea {
+      resize: vertical;
+      height: 100px;
     }
-
-    .forgot-link {
-      display: inline-block;
-      font-size: 12px;
-      color: var(--text-muted);
-      text-decoration: none;
-      margin-bottom: 18px;
-    }
-
-    .forgot-link:hover {
-      text-decoration: underline;
-      color: var(--text-main);
-    }
-
-    .btn-primary {
+    button {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
       border: none;
-      border-radius: 6px;
-      background-color: var(--accent-red);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
+      border-radius: 4px;
+      font-size: 16px;
       cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
     }
-
-    .btn-primary:hover {
-      background-color: #e6244b;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.99);
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      text-align: center;
-      margin: 20px 0;
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .divider span {
-      padding: 0 10px;
-    }
-
-    .social-btn {
-      width: 100%;
-      padding: 11px 14px;
-      margin-bottom: 10px;
-      background-color: transparent;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      color: var(--text-main);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: background-color 0.2s;
-    }
-
-    .social-btn:hover {
-      background-color: #282828;
-    }
-
-    .card-footer {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-color);
-      text-align: center;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .card-footer a {
-      color: var(--accent-red);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .card-footer a:hover {
-      text-decoration: underline;
+    button:hover {
+      background-color: #0056b3;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <!-- Nota musical genérica SVG -->
-      <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
-      </svg>
-      <span>PulseStream</span>
-    </div>
-    <span style="font-size: 12px; color: var(--text-muted);"></span>
-  </header>
 
-  <main>
-    <section class="login-card" aria-labelledby="login-title">
-      <h1 id="login-title">Únete a PulseStream</h1>
-      <p class="subtitle">Deja tus datos para recibir novedades y acceso</p>
+  <div class="contenedor">
+    <h2>Contáctanos</h2>
 
-      <!-- IMPORTANTE: Verifica que action sea "https://web3forms.com" -->
-      <form action="https://web3forms.com" method="POST">
-        <input type="hidden" name="access_key" value="PEGA_TU_CLAVE_AQUI" />
+    <form action="https://web3forms.com" method="POST">
 
-        <div class="form-group">
-          <label for="account">Nombre o usuario</label>
-          <input id="account" name="usuario" type="text" placeholder="ej. usuario_pulse" required />
-        </div>
+      <!-- Reemplaza PEGA_AQUI_TU_CODIGO por tu Access Key -->
+      <input type="hidden" name="access_key" value="PEGA_AQUI_TU_CODIGO">
 
-        <div class="form-group">
-          <label for="email">Correo electrónico</label>
-          <input id="email" name="email" type="email" placeholder="nombre@ejemplo.com" required />
-        </div>
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="name" required>
 
-        <a href="#ayuda" class="forgot-link" onclick="event.preventDefault();">¿Necesitas ayuda con tu registro?</a>
+      <label for="correo">Correo:</label>
+      <input type="email" id="correo" name="email" required>
 
-        <button type="submit" class="btn-primary">Enviar solicitud</button>
-      </form>
+      <label for="mensaje">Mensaje:</label>
+      <textarea id="mensaje" name="message" required></textarea>
 
-      <div class="divider"><span>o continúa con</span></div>
+      <button type="submit">Enviar</button>
 
-      <button type="button" class="social-btn" onclick="alert('Demo botón código QR');">
-        Usar código QR
-      </button>
-      <button type="button" class="social-btn" onclick="alert('Demo botón Google');">
-        Continuar con Google
-      </button>
+    </form>
+  </div>
 
-      <div class="card-footer">
-        ¿Ya estás registrado? <a href="#estado" onclick="event.preventDefault();">Consultar estado</a>
-      </div>
-    </section>
-  </main>
 </body>
-
-<form action="https://web3forms.com" method="POST">
-  
-  <!-- Pega tu Access Key aquí abajo en lugar de TU_ACCESS_KEY -->
-  <input type="hidden" name="access_key" value="e35e4e65-f856-443c-88dd-82399357f56f">
-
-  <label>Nombre:</label>
-  <input type="text" name="name" required>
-
-  <label>Correo:</label>
-  <input type="email" name="email" required>
-
-  <label>Mensaje:</label>
-  <textarea name="message" required></textarea>
-
-  <button type="submit">Enviar</button>
-
-</form>
-  
 </html>
 
